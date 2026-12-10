@@ -2,6 +2,18 @@
 
 An RFID attendance system built with an **LPC21xx ARM7** controller and a **Linux PC application** written in C. Employees scan a card to mark IN and OUT. The PC stores the records and prints daily and monthly reports.
 
+## Introduction
+
+Paper registers are slow, easy to misuse and hard to total at the end of the month. This system replaces them with RFID cards. A scan records the time, the PC calculates the working hours, and reports are ready from the admin menu.
+
+## Objectives
+
+- Record employee IN and OUT times automatically
+- Calculate total working hours for each day
+- Let only an admin card add, edit or delete employees
+- Produce daily and monthly attendance reports
+- Keep records in simple files that open in any spreadsheet
+
 ## Features
 
 - IN / OUT marking, up to 4 sessions a day, with total working time
@@ -14,6 +26,86 @@ An RFID attendance system built with an **LPC21xx ARM7** controller and a **Linu
 ## Block Diagram
 
 ![Block diagram](Output_Photes/block_diagram.svg)
+
+## System Diagrams
+
+### System architecture
+
+```mermaid
+flowchart LR
+    subgraph IN["Inputs"]
+        R[RFID reader]
+        K[4x4 keypad]
+        S[Menu switch]
+    end
+    subgraph MCU["LPC21xx controller"]
+        F[Firmware]
+        T[On-chip RTC]
+    end
+    subgraph OUT["Output and storage"]
+        L[16x2 LCD]
+        E[(I2C EEPROM)]
+    end
+    subgraph PC["Linux PC"]
+        A[Attendance program]
+        D[(Database and CSV files)]
+    end
+    R -- UART1 --> F
+    K --> F
+    S -- EINT0 --> F
+    T --> F
+    F --> L
+    F <-- I2C --> E
+    F <-- UART0 --> A
+    A <--> D
+```
+
+### Data flow
+
+```mermaid
+flowchart LR
+    E([Employee]) -- card --> C[Read card]
+    C -- "card, time, date" --> M[Mark IN or OUT]
+    DB[(EMP_DATA_BASE)] <--> M
+    M --> DAY[(Day CSV)]
+    M --> LOG[(attendance_log.csv)]
+    M -- result --> LCD[LCD message]
+    LOG --> REP[Build report]
+    REP --> AD([Admin])
+```
+
+### Employee status
+
+```mermaid
+stateDiagram-v2
+    [*] --> OUT
+    OUT --> IN : scan, under 4 sessions
+    IN --> OUT : scan, add working time
+    OUT --> OUT : scan after 4 sessions, rejected
+```
+
+### Controller states
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> KeypadMenu : menu switch
+    KeypadMenu --> Idle : exit or timeout
+    Idle --> CardCheck : card scanned
+    CardCheck --> AdminMode : admin card, PC replies
+    CardCheck --> Employee : other card
+    AdminMode --> Idle : q from PC
+    Employee --> Idle : result shown or no reply
+```
+
+## Work-Hour Calculation
+
+Each session is OUT time minus IN time, and every session is added to the day's total.
+
+| Session | IN | OUT | Duration | Total |
+|---------|----|-----|----------|-------|
+| 1 | 09:00 | 10:30 | 01:30 | 01:30 |
+| 2 | 11:00 | 12:00 | 01:00 | 02:30 |
 
 ## Hardware
 
@@ -173,6 +265,37 @@ Simulated output with sample data, drawn from the source code.
 ![Admin Card Mode](Output_Photes/lcd_2_admin.png)
 
 ![Keypad Menu and RTC](Output_Photes/lcd_3_keypad.png)
+
+## Requirements
+
+| Hardware | Software |
+|----------|----------|
+| LPC21xx (ARM7) board | Keil µVision |
+| RFID reader with serial output, and cards | A flashing tool such as Flash Magic |
+| 16x2 LCD, 4x4 keypad, push switch | GCC on Linux |
+| I2C EEPROM | |
+| USB to serial adapter and Linux PC | |
+
+## Applications
+
+- Offices and small companies
+- Colleges and training centres
+- Factories and workshops
+- Laboratories and libraries
+
+## Advantages
+
+- Quick, contactless marking
+- Working hours are totalled automatically
+- Low-cost hardware
+- Records are kept on your own PC, with no internet needed
+
+## Limitations
+
+- The PC program must be running to mark attendance
+- A card number starting with `0` is changed when saved, so it is not recognised
+- Restarting the PC program can carry over the previous day's status and total
+- The keypad menu accepts years only up to 2026
 
 ## Future Improvements
 
