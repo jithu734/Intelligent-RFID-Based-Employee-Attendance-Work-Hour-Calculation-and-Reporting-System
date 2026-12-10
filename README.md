@@ -1,12 +1,31 @@
 # Intelligent RFID-Based Employee Attendance, Work-Hour Calculation and Reporting System
 
-An RFID attendance system built with an **LPC21xx ARM7** controller and a **Linux PC application** written in C. Employees scan a card to mark IN and OUT. The PC stores the records and prints daily and monthly reports.
+An RFID attendance system built with an **LPC2148 ARM7** controller and a **Linux PC application** written in C. Employees scan a card to mark IN and OUT. The PC stores the records and prints daily and monthly reports.
+
+## Abstract
+
+**ATTENDIFY-RFID** identifies each employee with an RFID card. The LPC2148 reads the card, takes the time from its on-chip RTC and sends both to a Linux PC over UART. The PC toggles IN/OUT, calculates working hours and replies, and the LCD shows the result. An admin card opens the menu to add, delete or edit employees.
 
 ## Introduction
 
 Paper registers are slow, easy to misuse and hard to total at the end of the month. This system replaces them with RFID cards. A scan records the time, the PC calculates the working hours, and reports are ready from the admin menu.
 
-## Objectives
+## Problem Statement
+
+Manual attendance leads to copying errors, late reports and unclear IN/OUT records. A low-cost system is needed that identifies employees, timestamps entry and exit, totals several sessions and lets only an authorised card manage records.
+
+## Existing and Proposed System
+
+| Existing system | Proposed system |
+|---|---|
+| Signatures in paper registers | RFID card scan |
+| IN/OUT typed into spreadsheets | IN/OUT toggled automatically |
+| Hours calculated by hand | Hours and reports calculated by the PC |
+| Anyone with the file can edit | Admin card opens the management menu |
+
+## Aim and Objectives
+
+**Aim:** a contactless, admin-controlled attendance terminal with automatic work-hour calculation and Linux-based reporting.
 
 - Record employee IN and OUT times automatically
 - Calculate total working hours for each day
@@ -38,7 +57,7 @@ flowchart LR
         K[4x4 keypad]
         S[Menu switch]
     end
-    subgraph MCU["LPC21xx controller"]
+    subgraph MCU["LPC2148 controller"]
         F[Firmware]
         T[On-chip RTC]
     end
@@ -127,7 +146,7 @@ Each session is OUT time minus IN time, and every session is added to the day's 
 
 ## Build and Run
 
-**Controller:** add the controller files to a Keil µVision project for your LPC21xx chip, build, and flash the HEX file.
+**Controller:** add the controller files to a Keil µVision project for your LPC2148 chip, build, and flash the HEX file.
 
 **PC:**
 
@@ -227,6 +246,16 @@ Reports (`r`) run only on the PC.
 - **RTC change:** set minute, hour, date, month, year and weekday.
 - Keys: `/` is enter, `=` is backspace, `c` is exit.
 
+### RFID frame
+
+The reader sends 10 bytes for each card.
+
+| Byte | Content |
+|---|---|
+| 1 | Start byte `0x02` |
+| 2-9 | Card number, 8 ASCII digits |
+| 10 | End byte `0x03` |
+
 ### Serial protocol
 
 | Direction | Message | Meaning |
@@ -268,13 +297,29 @@ Simulated output with sample data, drawn from the source code.
 
 ## Requirements
 
-| Hardware | Software |
-|----------|----------|
-| LPC21xx (ARM7) board | Keil µVision |
-| RFID reader with serial output, and cards | A flashing tool such as Flash Magic |
-| 16x2 LCD, 4x4 keypad, push switch | GCC on Linux |
-| I2C EEPROM | |
-| USB to serial adapter and Linux PC | |
+| Hardware | Purpose |
+|---|---|
+| LPC2148 ARM7 board | Main controller with RTC |
+| RFID reader and cards | Card identification |
+| 16x2 LCD | Messages and menus |
+| 4x4 keypad and switch | Local settings |
+| AT24C256 I2C EEPROM | Stores admin cards |
+| MAX232 | UART0 to PC serial link |
+| USB-to-UART converter | Testing the serial links |
+| Linux PC | Runs the attendance program |
+
+**Software:** Keil µVision, Flash Magic, GCC, POSIX serial APIs (termios) and a serial terminal.
+
+## Embedded Interfaces
+
+| Interface | Function |
+|---|---|
+| UART1 with VIC interrupt | Receive RFID bytes |
+| UART0 | Exchange data with the PC |
+| I2C | EEPROM read and write |
+| RTC | Timestamp scans |
+| EINT0 | Request the keypad menu |
+| GPIO | Keypad and LCD |
 
 ## Applications
 
@@ -296,9 +341,31 @@ Simulated output with sample data, drawn from the source code.
 - A card number starting with `0` is changed when saved, so it is not recognised
 - Restarting the PC program can carry over the previous day's status and total
 - The keypad menu accepts years only up to 2026
+- A shared card allows proxy attendance
+- The RTC needs backup power to keep time through a power failure
+- A missed scan reverses the following IN/OUT records
 
 ## Future Improvements
 
 - Handle night shifts that cross midnight
 - Support full names with spaces
 - Show a clear LCD message when an admin action fails
+- Add a PIN or fingerprint as a second check
+- Move records to SQLite with backups
+- Use separate IN and OUT readers
+- Store scans while the PC is offline
+- Add shift, late-arrival and overtime reports
+
+## Abbreviations
+
+| Term | Full form |
+|---|---|
+| RFID | Radio Frequency Identification |
+| RTC | Real-Time Clock |
+| UART | Universal Asynchronous Receiver Transmitter |
+| I2C | Inter-Integrated Circuit |
+| EEPROM | Electrically Erasable Programmable Read-Only Memory |
+| EINT0 | External Interrupt 0 |
+| ISR | Interrupt Service Routine |
+| GPIO | General Purpose Input/Output |
+| CSV | Comma-Separated Values |
