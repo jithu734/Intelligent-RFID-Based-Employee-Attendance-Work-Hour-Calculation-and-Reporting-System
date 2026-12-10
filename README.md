@@ -1,4 +1,4 @@
-# ATTENDIFY-RFID
+# Intelligent RFID-Based Employee Attendance, Work-Hour Calculation and Reporting System
 
 An RFID attendance system built with an **LPC21xx ARM7** controller and a **Linux PC application** written in C. Employees scan a card to mark IN and OUT. The PC stores the records and prints daily and monthly reports.
 
@@ -13,7 +13,7 @@ An RFID attendance system built with an **LPC21xx ARM7** controller and a **Linu
 
 ## Block Diagram
 
-![Block diagram](block_diagram.svg)
+![Block diagram](Output_Photes/block_diagram.svg)
 
 ## Hardware
 
@@ -160,19 +160,19 @@ Simulated output with sample data, drawn from the source code.
 
 ### PC side
 
-![Startup and Attendance](pc_1_attendance.png)
+![Startup and Attendance](Output_Photes/pc_1_attendance.png)
 
-![Admin Mode](pc_2_admin.png)
+![Admin Mode](Output_Photes/pc_2_admin.png)
 
-![Reports](pc_3_reports.png)
+![Reports](Output_Photes/pc_3_reports.png)
 
 ### LCD side
 
-![Startup and Attendance](lcd_1_attendance.png)
+![Startup and Attendance](Output_Photes/lcd_1_attendance.png)
 
-![Admin Card Mode](lcd_2_admin.png)
+![Admin Card Mode](Output_Photes/lcd_2_admin.png)
 
-![Keypad Menu and RTC](lcd_3_keypad.png)
+![Keypad Menu and RTC](Output_Photes/lcd_3_keypad.png)
 
 ## Future Improvements
 
