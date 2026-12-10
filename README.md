@@ -1,20 +1,67 @@
-# Intelligent RFID-Based Employee Attendance, Work-Hour Calculation and Reporting System
+# 📇 Intelligent RFID-Based Employee Attendance, Work-Hour Calculation and Reporting System
 
-An RFID attendance system built with an **LPC2148 ARM7** controller and a **Linux PC application** written in C. Employees scan a card to mark IN and OUT. The PC stores the records and prints daily and monthly reports.
+![Platform](https://img.shields.io/badge/Platform-LPC2148%20(ARM7)-blue)
+![Language](https://img.shields.io/badge/Language-Embedded%20C%20%7C%20C-orange)
+![IDE](https://img.shields.io/badge/IDE-Keil%20µVision-green)
+![PC](https://img.shields.io/badge/PC-Linux-lightgrey)
+![Status](https://img.shields.io/badge/Status-Educational%20Project-brightgreen)
 
-## Abstract
+**ATTENDIFY-RFID** is an attendance system built on the **LPC2148 (ARM7)** microcontroller with a Linux PC application. Scan a card, and the system marks IN or OUT, counts the working hours and keeps the records.
+
+---
+
+## 🚀 Project at a Glance
+
+| | |
+|---|---|
+| **What it does** | Scan card → mark IN/OUT → total hours → report |
+| **Brain** | LPC2148 with on-chip RTC |
+| **Input** | RFID reader, 4x4 keypad, menu switch |
+| **Output** | 16x2 LCD and PC terminal |
+| **Language / Tools** | Embedded C, C, Keil µVision, Flash Magic, GCC |
+
+---
+
+## 📑 Table of Contents
+
+- [Abstract](#-abstract)
+- [Problem Statement](#-problem-statement)
+- [Aim and Objectives](#-aim-and-objectives)
+- [Features](#-features)
+- [Block Diagram](#-block-diagram)
+- [Hardware Requirements](#-hardware-requirements)
+- [Software Requirements](#-software-requirements)
+- [Pin Mapping](#-pin-mapping)
+- [Circuit Connections](#-circuit-connections)
+- [Getting Started](#-getting-started)
+- [Firmware Architecture](#-firmware-architecture)
+- [Project Workflow](#-project-workflow)
+- [Output Gallery](#-output-gallery)
+- [Menu System and Keypad](#-menu-system-and-keypad)
+- [Serial Communication](#-serial-communication)
+- [Work-Hour Calculation](#-work-hour-calculation)
+- [Troubleshooting](#-troubleshooting)
+- [Project Structure](#-project-structure)
+- [Technical Specifications](#-technical-specifications)
+- [Applications and Advantages](#-applications-and-advantages)
+- [Known Limitations](#-known-limitations)
+- [Future Enhancements](#-future-enhancements)
+- [Abbreviations](#-abbreviations)
+- [Author](#-author)
+
+---
+
+## 📖 Abstract
 
 **ATTENDIFY-RFID** identifies each employee with an RFID card. The LPC2148 reads the card, takes the time from its on-chip RTC and sends both to a Linux PC over UART. The PC toggles IN/OUT, calculates working hours and replies, and the LCD shows the result. An admin card opens the menu to add, delete or edit employees.
 
-## Introduction
-
 Paper registers are slow, easy to misuse and hard to total at the end of the month. This system replaces them with RFID cards. A scan records the time, the PC calculates the working hours, and reports are ready from the admin menu.
 
-## Problem Statement
+---
+
+## 📋 Problem Statement
 
 Manual attendance leads to copying errors, late reports and unclear IN/OUT records. A low-cost system is needed that identifies employees, timestamps entry and exit, totals several sessions and lets only an authorised card manage records.
-
-## Existing and Proposed System
 
 | Existing system | Proposed system |
 |---|---|
@@ -23,7 +70,9 @@ Manual attendance leads to copying errors, late reports and unclear IN/OUT recor
 | Hours calculated by hand | Hours and reports calculated by the PC |
 | Anyone with the file can edit | Admin card opens the management menu |
 
-## Aim and Objectives
+---
+
+## 🎯 Aim and Objectives
 
 **Aim:** a contactless, admin-controlled attendance terminal with automatic work-hour calculation and Linux-based reporting.
 
@@ -33,131 +82,176 @@ Manual attendance leads to copying errors, late reports and unclear IN/OUT recor
 - Produce daily and monthly attendance reports
 - Keep records in simple files that open in any spreadsheet
 
-## Features
+---
 
-- IN / OUT marking, up to 4 sessions a day, with total working time
-- Duplicate scan protection (5 seconds)
-- Admin card mode: add, edit and delete employees from the PC terminal
-- Up to 5 admin cards stored in I2C EEPROM, managed from the keypad
-- RTC clock on a 16x2 LCD, adjustable from the keypad
-- Daily CSV sheet, session log, and daily / monthly reports
+## ✨ Features
 
-## Block Diagram
+| Feature | Description |
+|---|---|
+| **Contactless attendance** | RFID card marks IN and OUT |
+| **Work-hour totals** | Up to 4 sessions a day, added automatically |
+| **Duplicate protection** | The same card is ignored for 5 seconds |
+| **Admin mode** | Add, edit and delete employees on the PC |
+| **Keypad menu** | Save up to 5 admin cards and set the RTC |
+| **Reports** | Daily and monthly, per employee |
+| **Interrupt driven** | UART1 for the reader, EINT0 for the menu |
 
-![Block diagram](Output_Photes/block_diagram.svg)
+---
 
-## System Diagrams
+## 🧩 Block Diagram
 
-### System architecture
+<p align="center">
+  <img src="Output_Photes/block_diagram.svg" alt="Block diagram" width="900">
+</p>
 
-```mermaid
-flowchart LR
-    subgraph IN["Inputs"]
-        R[RFID reader]
-        K[4x4 keypad]
-        S[Menu switch]
-    end
-    subgraph MCU["LPC2148 controller"]
-        F[Firmware]
-        T[On-chip RTC]
-    end
-    subgraph OUT["Output and storage"]
-        L[16x2 LCD]
-        E[(I2C EEPROM)]
-    end
-    subgraph PC["Linux PC"]
-        A[Attendance program]
-        D[(Database and CSV files)]
-    end
-    R -- UART1 --> F
-    K --> F
-    S -- EINT0 --> F
-    T --> F
-    F --> L
-    F <-- I2C --> E
-    F <-- UART0 --> A
-    A <--> D
-```
+---
 
-### Data flow
+## 🔧 Hardware Requirements
 
-```mermaid
-flowchart LR
-    E([Employee]) -- card --> C[Read card]
-    C -- "card, time, date" --> M[Mark IN or OUT]
-    DB[(EMP_DATA_BASE)] <--> M
-    M --> DAY[(Day CSV)]
-    M --> LOG[(attendance_log.csv)]
-    M -- result --> LCD[LCD message]
-    LOG --> REP[Build report]
-    REP --> AD([Admin])
-```
+| Component | Notes | Qty |
+|---|---|:---:|
+| LPC2148 development board | ARM7TDMI-S with on-chip RTC | 1 |
+| RFID reader | Serial output, 9600 baud | 1 |
+| RFID cards | Admin and employee cards | As needed |
+| 16x2 LCD | HD44780 compatible, 4-bit mode | 1 |
+| 4x4 matrix keypad | Menu and number entry | 1 |
+| Push button | EINT0 menu switch | 1 |
+| AT24C256 EEPROM | Admin card storage | 1 |
+| MAX232 | PC serial link | 1 |
+| USB serial adapter | PC connection and testing | 1 |
+| Potentiometer | LCD contrast | 1 |
+| Linux PC | Runs the attendance program | 1 |
 
-### Employee status
+---
 
-```mermaid
-stateDiagram-v2
-    [*] --> OUT
-    OUT --> IN : scan, under 4 sessions
-    IN --> OUT : scan, add working time
-    OUT --> OUT : scan after 4 sessions, rejected
-```
+## 💻 Software Requirements
 
-### Controller states
+| Tool | Purpose |
+|---|---|
+| Keil µVision | Build the firmware |
+| Flash Magic | Program the LPC2148 |
+| GCC | Build the PC program |
+| Serial terminal | Check the serial links |
 
-```mermaid
-stateDiagram-v2
-    [*] --> Idle
-    Idle --> KeypadMenu : menu switch
-    KeypadMenu --> Idle : exit or timeout
-    Idle --> CardCheck : card scanned
-    CardCheck --> AdminMode : admin card, PC replies
-    CardCheck --> Employee : other card
-    AdminMode --> Idle : q from PC
-    Employee --> Idle : result shown or no reply
-```
+---
 
-## Work-Hour Calculation
+## 📌 Pin Mapping
 
-Each session is OUT time minus IN time, and every session is added to the day's total.
+| Function | LPC2148 pin | Direction |
+|---|---|---|
+| PC link TXD0 / RXD0 | P0.0 / P0.1 | Out / In |
+| EEPROM SCL / SDA | P0.2 / P0.3 | I2C |
+| RFID reader RXD1 | P0.9 | In |
+| LCD D4-D7 | P0.12 - P0.15 | Out |
+| LCD RS / EN | P0.17 / P0.18 | Out |
+| Menu switch (EINT0) | P0.16 | In |
+| Keypad rows | P1.16 - P1.19 | Out |
+| Keypad columns | P1.20 - P1.23 | In |
 
-| Session | IN | OUT | Duration | Total |
-|---------|----|-----|----------|-------|
-| 1 | 09:00 | 10:30 | 01:30 | 01:30 |
-| 2 | 11:00 | 12:00 | 01:00 | 02:30 |
+---
 
-## Hardware
+## 🔌 Circuit Connections
 
-| Part | Connection |
-|------|------------|
-| RFID reader | UART1, RXD1 P0.9, 9600 baud |
-| PC link | UART0, P0.0 / P0.1, 9600 baud |
-| 16x2 LCD (4-bit) | D4-D7 P0.12-P0.15, RS P0.17, EN P0.18 |
-| I2C EEPROM (0x50) | SCL P0.2, SDA P0.3 |
-| 4x4 keypad | Rows P1.16-P1.19, columns P1.20-P1.23 |
-| Menu switch | EINT0, P0.16 |
+### ✅ 1. LCD
 
-## Source Files
+| LPC2148 | LCD |
+|---|---|
+| P0.12 - P0.15 | D4 - D7 |
+| P0.17 | RS |
+| P0.18 | EN |
+| GND | R/W and GND |
+| Potentiometer | V0 |
 
-| Side | Files |
-|------|-------|
-| Controller | `main_controller.c`, `rfid_uart1.c`, `pc_comm_uart0.c`, `lcd_i2c_eeprom.c`, `keypad.c`, `menu.c`, `RTC.C`, `timers.c`, `ext_interrupt.c`, `defines.h`, `project.h` |
-| PC | `main_pc.c`, `admin.c`, `attendance.c`, `employee_db.c`, `report.c`, `serial_port.c`, `uart.h` |
+### ✅ 2. Keypad
 
-## Build and Run
+| LPC2148 | Keypad |
+|---|---|
+| P1.16 - P1.19 | Row 0 - Row 3 |
+| P1.20 - P1.23 | Column 0 - Column 3 |
 
-**Controller:** add the controller files to a Keil µVision project for your LPC2148 chip, build, and flash the HEX file.
+### ✅ 3. RFID reader and PC
 
-**PC:**
+| From | To |
+|---|---|
+| Reader TX | P0.9 (check the reader's voltage level) |
+| P0.0 / P0.1 | MAX232, then the PC serial port |
+
+### ✅ 4. EEPROM and switch
+
+| From | To |
+|---|---|
+| P0.2 / P0.3 | SCL / SDA, each with a pull-up resistor |
+| EEPROM A0, A1, A2 | GND (address 0x50) |
+| P0.16 | Push button to GND |
+
+---
+
+## 🏁 Getting Started
+
+### Step 1: Flash the controller
+
+1. In Keil µVision, create a project for **LPC2148** and include the startup file.
+2. Add the controller `.c` and `.h` files.
+3. Enable **Create HEX File** and build.
+4. Put the board in ISP mode and flash the HEX file with Flash Magic.
+
+### Step 2: Run the PC program
 
 ```bash
 gcc main_pc.c admin.c attendance.c employee_db.c report.c serial_port.c -o attendance
 ./attendance
 ```
 
-The program uses `/dev/ttyUSB0`. Change it in `main_pc.c` if your port is different.
+The program uses `/dev/ttyUSB0`. Change it in `main_pc.c` if needed.
 
-## How It Works
+### Step 3: First use
+
+| # | What to do | What you should see |
+|---|---|---|
+| 1 | Power on | Project name, then the clock |
+| 2 | Press the menu switch, choose `1`, scan a card into slot `0` | `card saved with 0` |
+| 3 | After the menu closes, scan the admin card | Admin menu on the PC |
+| 4 | Choose `a` and scan an employee card | `card_added successfully` |
+| 5 | Choose `q`, then scan the employee card | `IN RECORDE` |
+
+---
+
+## 🧱 Firmware Architecture
+
+```mermaid
+flowchart TB
+    subgraph APP["Application layer"]
+        A1[main_controller.c]
+        A2[menu.c]
+        A3[Admin mode]
+    end
+    subgraph DRV["Driver layer"]
+        D1[LCD, I2C, EEPROM]
+        D2[Keypad]
+        D3[RTC and timers]
+        D4[UART0 and UART1]
+        D5[EINT0]
+    end
+    subgraph HW["LPC2148 hardware"]
+        H1[GPIO]
+        H2[I2C]
+        H3[RTC and timers]
+        H4[UARTs]
+        H5[VIC]
+    end
+    APP --> DRV
+    D1 --> H1
+    D1 --> H2
+    D2 --> H1
+    D3 --> H3
+    D4 --> H4
+    D4 --> H5
+    D5 --> H5
+```
+
+---
+
+## 🔄 Project Workflow
 
 The project is two programs that talk over a serial cable. The **controller** reads cards and drives the LCD. The **PC** holds the employee records and decides IN or OUT.
 
@@ -240,11 +334,136 @@ sequenceDiagram
 
 Reports (`r`) run only on the PC.
 
-### 5. Keypad menu (`menu.c`)
+### System architecture
 
-- **Admin change:** type or scan a card number and save it in EEPROM slot 0-4.
-- **RTC change:** set minute, hour, date, month, year and weekday.
-- Keys: `/` is enter, `=` is backspace, `c` is exit.
+```mermaid
+flowchart LR
+    subgraph IN["Inputs"]
+        R[RFID reader]
+        K[4x4 keypad]
+        S[Menu switch]
+    end
+    subgraph MCU["LPC2148 controller"]
+        F[Firmware]
+        T[On-chip RTC]
+    end
+    subgraph OUT["Output and storage"]
+        L[16x2 LCD]
+        E[(I2C EEPROM)]
+    end
+    subgraph PC["Linux PC"]
+        A[Attendance program]
+        D[(Database and CSV files)]
+    end
+    R -- UART1 --> F
+    K --> F
+    S -- EINT0 --> F
+    T --> F
+    F --> L
+    F <-- I2C --> E
+    F <-- UART0 --> A
+    A <--> D
+```
+
+### Data flow
+
+```mermaid
+flowchart LR
+    E([Employee]) -- card --> C[Read card]
+    C -- "card, time, date" --> M[Mark IN or OUT]
+    DB[(EMP_DATA_BASE)] <--> M
+    M --> DAY[(Day CSV)]
+    M --> LOG[(attendance_log.csv)]
+    M -- result --> LCD[LCD message]
+    LOG --> REP[Build report]
+    REP --> AD([Admin])
+```
+
+### Employee status
+
+```mermaid
+stateDiagram-v2
+    [*] --> OUT
+    OUT --> IN : scan, under 4 sessions
+    IN --> OUT : scan, add working time
+    OUT --> OUT : scan after 4 sessions, rejected
+```
+
+### Controller states
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> KeypadMenu : menu switch
+    KeypadMenu --> Idle : exit or timeout
+    Idle --> CardCheck : card scanned
+    CardCheck --> AdminMode : admin card, PC replies
+    CardCheck --> Employee : other card
+    AdminMode --> Idle : q from PC
+    Employee --> Idle : result shown or no reply
+```
+
+---
+
+## 📸 Output Gallery
+
+> Simulated output with sample data, drawn from the source code.
+
+### PC side
+
+<p align="center">
+  <img src="Output_Photes/pc_1_attendance.png" alt="PC output" width="900">
+</p>
+
+<p align="center">
+  <img src="Output_Photes/pc_2_admin.png" alt="PC output" width="900">
+</p>
+
+<p align="center">
+  <img src="Output_Photes/pc_3_reports.png" alt="PC output" width="900">
+</p>
+
+### LCD side
+
+<p align="center">
+  <img src="Output_Photes/lcd_1_attendance.png" alt="LCD output" width="900">
+</p>
+
+<p align="center">
+  <img src="Output_Photes/lcd_2_admin.png" alt="LCD output" width="900">
+</p>
+
+<p align="center">
+  <img src="Output_Photes/lcd_3_keypad.png" alt="LCD output" width="900">
+</p>
+
+---
+
+## 🔢 Menu System and Keypad
+
+```mermaid
+flowchart TD
+    N[Clock display] -->|menu switch| M[Main menu]
+    M -->|1| A[Admin change]
+    M -->|2| R[RTC change]
+    M -->|c| N
+    A -->|1| E[Enter card ID]
+    A -->|2| S[Scan card]
+    R --> F[Minute, hour, date, month, year, weekday]
+```
+
+| | Column 0 | Column 1 | Column 2 | Column 3 |
+|---|:---:|:---:|:---:|:---:|
+| **Row 0** | `1` | `2` | `3` | `*` |
+| **Row 1** | `4` | `5` | `6` | `-` |
+| **Row 2** | `7` | `8` | `9` | `+` |
+| **Row 3** | `c` | `0` | `=` | `/` |
+
+`/` confirms a value, `=` deletes the last digit and `c` cancels or exits.
+
+---
+
+## 📡 Serial Communication
 
 ### RFID frame
 
@@ -275,42 +494,56 @@ The reader sends 10 bytes for each card.
 | `DD_MM_YYYY_AT.CSV` | One row per employee with the day's IN-OUT sessions and total |
 | `attendance_log.csv` | One row per completed session, used for reports |
 
-## Output
+---
 
-Simulated output with sample data, drawn from the source code.
+## 🧮 Work-Hour Calculation
 
-### PC side
+Each session is OUT time minus IN time, and every session is added to the day's total.
 
-![Startup and Attendance](Output_Photes/pc_1_attendance.png)
+| Session | IN | OUT | Duration | Total |
+|---------|----|-----|----------|-------|
+| 1 | 09:00 | 10:30 | 01:30 | 01:30 |
+| 2 | 11:00 | 12:00 | 01:00 | 02:30 |
 
-![Admin Mode](Output_Photes/pc_2_admin.png)
+---
 
-![Reports](Output_Photes/pc_3_reports.png)
+## 🚑 Troubleshooting
 
-### LCD side
-
-![Startup and Attendance](Output_Photes/lcd_1_attendance.png)
-
-![Admin Card Mode](Output_Photes/lcd_2_admin.png)
-
-![Keypad Menu and RTC](Output_Photes/lcd_3_keypad.png)
-
-## Requirements
-
-| Hardware | Purpose |
+| Problem | What to check |
 |---|---|
-| LPC2148 ARM7 board | Main controller with RTC |
-| RFID reader and cards | Card identification |
-| 16x2 LCD | Messages and menus |
-| 4x4 keypad and switch | Local settings |
-| AT24C256 I2C EEPROM | Stores admin cards |
-| MAX232 | UART0 to PC serial link |
-| USB-to-UART converter | Testing the serial links |
-| Linux PC | Runs the attendance program |
+| LCD blank | Contrast potentiometer and power |
+| `pc not connected` | PC program running, cable and port |
+| Port permission denied | `sudo usermod -aG dialout $USER`, then log in again |
+| `PC ERROR` on employee scan | `time_stamp()` must send the date as well as the time |
+| Freezes after a scan | EEPROM wiring and I2C pull-ups |
+| Admin card not accepted | Save it again from the keypad menu |
 
-**Software:** Keil µVision, Flash Magic, GCC, POSIX serial APIs (termios) and a serial terminal.
+---
 
-## Embedded Interfaces
+## 📁 Project Structure
+
+```
+├── README.md
+├── Output_Photes/
+├── main_controller.c, menu.c, keypad.c, timers.c, ext_interrupt.c
+├── rfid_uart1.c, pc_comm_uart0.c, lcd_i2c_eeprom.c, RTC.C
+├── defines.h, project.h
+├── main_pc.c, admin.c, attendance.c, employee_db.c
+└── report.c, serial_port.c, uart.h
+```
+
+---
+
+## 🔍 Technical Specifications
+
+| Parameter | Value |
+|---|---|
+| Microcontroller | LPC2148 (ARM7TDMI-S) |
+| Peripheral clock | 15 MHz |
+| UART0 and UART1 | 9600 baud, 8N1 |
+| Interrupts | EINT0 (VIC slot 0), UART1 (VIC slot 1) |
+| Timers | Timer0: delay and PC timeout. Timer1: menu timeout |
+| PC reply timeout | 3 seconds |
 
 | Interface | Function |
 |---|---|
@@ -321,21 +554,23 @@ Simulated output with sample data, drawn from the source code.
 | EINT0 | Request the keypad menu |
 | GPIO | Keypad and LCD |
 
-## Applications
+---
+
+## 🏢 Applications and Advantages
 
 - Offices and small companies
 - Colleges and training centres
 - Factories and workshops
 - Laboratories and libraries
 
-## Advantages
-
 - Quick, contactless marking
 - Working hours are totalled automatically
 - Low-cost hardware
 - Records are kept on your own PC, with no internet needed
 
-## Limitations
+---
+
+## 🚧 Known Limitations
 
 - The PC program must be running to mark attendance
 - A card number starting with `0` is changed when saved, so it is not recognised
@@ -345,7 +580,9 @@ Simulated output with sample data, drawn from the source code.
 - The RTC needs backup power to keep time through a power failure
 - A missed scan reverses the following IN/OUT records
 
-## Future Improvements
+---
+
+## 🚀 Future Enhancements
 
 - Handle night shifts that cross midnight
 - Support full names with spaces
@@ -356,7 +593,9 @@ Simulated output with sample data, drawn from the source code.
 - Store scans while the PC is offline
 - Add shift, late-arrival and overtime reports
 
-## Abbreviations
+---
+
+## 🔑 Abbreviations
 
 | Term | Full form |
 |---|---|
@@ -370,9 +609,8 @@ Simulated output with sample data, drawn from the source code.
 | GPIO | General Purpose Input/Output |
 | CSV | Comma-Separated Values |
 
-## Author
+---
 
-**Jithendra Sadineni**
+## 👤 Author
 
-</div>
-
+**Your Name**
