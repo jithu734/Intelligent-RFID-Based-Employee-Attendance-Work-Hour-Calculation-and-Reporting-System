@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1130" viewBox="0 0 1600 1130" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="1600" height="1130" rx="18" fill="#101535"/>
+<text x="800" y="55" font-size="40" fill="#ffd23f" text-anchor="middle" font-weight="700">ATTENDIFY-RFID</text>
+<text x="800" y="88" font-size="18" fill="#9fe8ff" text-anchor="middle" font-weight="400">RFID attendance system: LPC21xx ARM7 controller + Linux PC application</text>
+<text x="180" y="125" font-size="20" fill="#ff8fab" text-anchor="middle" font-weight="700">Peripherals</text>
+<rect x="30" y="145" width="300" height="102" rx="14" fill="#e63965" stroke="none" stroke-width="2.5"/>
+<text x="180.0" y="180.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">RFID Reader</text>
+<text x="180.0" y="202.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">UART1 (RXD1 P0.9), 9600</text>
+<text x="180.0" y="221.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Frame: 0x02 + 8 digits + 0x03</text>
+<line x1="330" y1="196" x2="426" y2="196" stroke="#ff6b8b" stroke-width="4"/>
+<path d="M426 196L412.0 203.0L412.0 189.0z" fill="#ff6b8b"/>
+<rect x="30" y="267" width="300" height="102" rx="14" fill="#d9660b" stroke="none" stroke-width="2.5"/>
+<text x="180.0" y="302.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">4x4 Keypad</text>
+<text x="180.0" y="324.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Rows P1.16-P1.19</text>
+<text x="180.0" y="343.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Columns P1.20-P1.23</text>
+<line x1="334" y1="318" x2="426" y2="318" stroke="#ffa94d" stroke-width="4"/>
+<path d="M426 318L412.0 325.0L412.0 311.0z" fill="#ffa94d"/>
+<path d="M334 318L348.0 311.0L348.0 325.0z" fill="#ffa94d"/>
+<rect x="30" y="389" width="300" height="102" rx="14" fill="#b8329e" stroke="none" stroke-width="2.5"/>
+<text x="180.0" y="424.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Menu Switch</text>
+<text x="180.0" y="446.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">EINT0 on P0.16</text>
+<text x="180.0" y="465.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Opens admin / RTC menu</text>
+<line x1="330" y1="440" x2="426" y2="440" stroke="#f06bd6" stroke-width="4"/>
+<path d="M426 440L412.0 447.0L412.0 433.0z" fill="#f06bd6"/>
+<rect x="30" y="511" width="300" height="102" rx="14" fill="#12876f" stroke="none" stroke-width="2.5"/>
+<text x="180.0" y="546.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">16x2 LCD (4-bit)</text>
+<text x="180.0" y="568.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">D4-D7 P0.12-P0.15</text>
+<text x="180.0" y="587.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">RS P0.17, EN P0.18</text>
+<line x1="430" y1="562" x2="336" y2="562" stroke="#38d9a9" stroke-width="4"/>
+<path d="M336 562L350.0 555.0L350.0 569.0z" fill="#38d9a9"/>
+<rect x="30" y="633" width="300" height="102" rx="14" fill="#6741d9" stroke="none" stroke-width="2.5"/>
+<text x="180.0" y="668.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">I2C EEPROM (0x50)</text>
+<text x="180.0" y="690.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">SCL P0.2, SDA P0.3</text>
+<text x="180.0" y="709.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">5 admin cards x 8 bytes</text>
+<line x1="334" y1="684" x2="426" y2="684" stroke="#9775fa" stroke-width="4"/>
+<path d="M426 684L412.0 691.0L412.0 677.0z" fill="#9775fa"/>
+<path d="M334 684L348.0 677.0L348.0 691.0z" fill="#9775fa"/>
+<rect x="430" y="130" width="480" height="630" rx="22" fill="#1b2a63" stroke="#4dabf7" stroke-width="2.5"/>
+<text x="670" y="165" font-size="20" fill="#74c0fc" text-anchor="middle" font-weight="700">LPC21xx Controller (Embedded C)</text>
+<rect x="450" y="185" width="210" height="98" rx="14" fill="#c2255c" stroke="none" stroke-width="2.5"/>
+<text x="555.0" y="218.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">rfid_uart1.c</text>
+<text x="555.0" y="240.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">UART1 interrupt (VIC 1)</text>
+<text x="555.0" y="259.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">card_check(), send_pc()</text>
+<rect x="680" y="185" width="210" height="98" rx="14" fill="#1971c2" stroke="none" stroke-width="2.5"/>
+<text x="785.0" y="218.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">pc_comm_uart0.c</text>
+<text x="785.0" y="240.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">UART0 link to PC</text>
+<text x="785.0" y="259.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">admin_mode()</text>
+<rect x="450" y="298" width="210" height="98" rx="14" fill="#e8590c" stroke="none" stroke-width="2.5"/>
+<text x="555.0" y="331.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">keypad.c</text>
+<text x="555.0" y="353.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Row / column scan</text>
+<text x="555.0" y="372.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">returns key pressed</text>
+<rect x="680" y="298" width="210" height="98" rx="14" fill="#9c36b5" stroke="none" stroke-width="2.5"/>
+<text x="785.0" y="331.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">ext_interrupt.c</text>
+<text x="785.0" y="353.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">EINT0 ISR (VIC 0)</text>
+<text x="785.0" y="372.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">sets menu flag</text>
+<rect x="450" y="411" width="210" height="98" rx="14" fill="#087f5b" stroke="none" stroke-width="2.5"/>
+<text x="555.0" y="444.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">lcd_i2c_eeprom.c</text>
+<text x="555.0" y="466.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">LCD, I2C and</text>
+<text x="555.0" y="485.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">EEPROM drivers</text>
+<rect x="680" y="411" width="210" height="98" rx="14" fill="#5f3dc4" stroke="none" stroke-width="2.5"/>
+<text x="785.0" y="444.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">menu.c</text>
+<text x="785.0" y="466.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Add admin card</text>
+<text x="785.0" y="485.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Set RTC time and date</text>
+<rect x="450" y="524" width="210" height="98" rx="14" fill="#2b8a3e" stroke="none" stroke-width="2.5"/>
+<text x="555.0" y="557.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">RTC.C (on-chip RTC)</text>
+<text x="555.0" y="579.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">HH:MM:SS and date</text>
+<text x="555.0" y="598.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">time_stamp()</text>
+<rect x="680" y="524" width="210" height="98" rx="14" fill="#a61e4d" stroke="none" stroke-width="2.5"/>
+<text x="785.0" y="557.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">timers.c</text>
+<text x="785.0" y="579.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Timer0: delay, timeout</text>
+<text x="785.0" y="598.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Timer1: 15 s menu</text>
+<rect x="450" y="645" width="440" height="95" rx="14" fill="#f08c00" stroke="none" stroke-width="2.5"/>
+<text x="670.0" y="676.5" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">main_controller.c</text>
+<text x="670.0" y="698.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Show clock, check menu flag, read card</text>
+<text x="670.0" y="717.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Admin card sends &#x27;A&#x27;; employee card sends &#x27;U&#x27;</text>
+<text x="1010" y="325" font-size="17" fill="#ffd23f" text-anchor="middle" font-weight="700">UART0, 9600 8N1</text>
+<text x="1010" y="347" font-size="14" fill="#ffd23f" text-anchor="middle" font-weight="400">/dev/ttyUSB0</text>
+<line x1="915" y1="400" x2="1105" y2="400" stroke="#51cf66" stroke-width="4"/>
+<path d="M1105 400L1091.0 407.0L1091.0 393.0z" fill="#51cf66"/>
+<text x="1010" y="386" font-size="14" fill="#8ce99a" text-anchor="middle" font-weight="700">A / U / C + card + $</text>
+<text x="1010" y="422" font-size="13" fill="#8ce99a" text-anchor="middle" font-weight="400">U adds HH:MM + date</text>
+<line x1="1105" y1="500" x2="915" y2="500" stroke="#ff922b" stroke-width="4"/>
+<path d="M915 500L929.0 493.0L929.0 507.0z" fill="#ff922b"/>
+<text x="1010" y="486" font-size="15" fill="#ffc078" text-anchor="middle" font-weight="700">r  i  o  n  d  f</text>
+<text x="1010" y="522" font-size="15" fill="#ffc078" text-anchor="middle" font-weight="700">c  a  d  e  q</text>
+<text x="1010" y="544" font-size="13" fill="#ffc078" text-anchor="middle" font-weight="400">replies / commands</text>
+<rect x="1110" y="130" width="460" height="630" rx="22" fill="#123f4a" stroke="#3bc9db" stroke-width="2.5"/>
+<text x="1340" y="165" font-size="20" fill="#66d9e8" text-anchor="middle" font-weight="700">Linux PC Application (C)</text>
+<rect x="1130" y="185" width="420" height="90" rx="14" fill="#0c8599" stroke="none" stroke-width="2.5"/>
+<text x="1340.0" y="223.5" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">serial_port.c</text>
+<text x="1340.0" y="245.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">serialOpen, Getchar, Putchar, Flush</text>
+<rect x="1130" y="300" width="420" height="95" rx="14" fill="#f08c00" stroke="none" stroke-width="2.5"/>
+<text x="1340.0" y="331.5" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">main_pc.c</text>
+<text x="1340.0" y="353.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Load database, wait for frame, dispatch</text>
+<text x="1340.0" y="372.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">&#x27;A&#x27; = admin menu, &#x27;U&#x27; = attendance</text>
+<rect x="1130" y="435" width="200" height="125" rx="14" fill="#c2255c" stroke="none" stroke-width="2.5"/>
+<text x="1230.0" y="472.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">admin.c</text>
+<text x="1230.0" y="494.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Terminal menu</text>
+<text x="1230.0" y="513.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Add / delete / edit</text>
+<text x="1230.0" y="532.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">card, reports</text>
+<rect x="1350" y="435" width="200" height="125" rx="14" fill="#2f9e44" stroke="none" stroke-width="2.5"/>
+<text x="1450.0" y="472.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">attendance.c</text>
+<text x="1450.0" y="494.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">IN / OUT toggle</text>
+<text x="1450.0" y="513.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Max 4 sessions</text>
+<text x="1450.0" y="532.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">5 s duplicate block</text>
+<rect x="1130" y="600" width="200" height="125" rx="14" fill="#7048e8" stroke="none" stroke-width="2.5"/>
+<text x="1230.0" y="637.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">report.c</text>
+<text x="1230.0" y="659.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Session log</text>
+<text x="1230.0" y="678.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Daily report</text>
+<text x="1230.0" y="697.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Monthly report</text>
+<rect x="1350" y="600" width="200" height="125" rx="14" fill="#1971c2" stroke="none" stroke-width="2.5"/>
+<text x="1450.0" y="637.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">employee_db.c</text>
+<text x="1450.0" y="659.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Linked list of</text>
+<text x="1450.0" y="678.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">employees</text>
+<text x="1450.0" y="697.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">Load / save</text>
+<line x1="1340" y1="277" x2="1340" y2="298" stroke="#66d9e8" stroke-width="4"/>
+<path d="M1340 298L1333.0 284.0L1347.0 284.0z" fill="#66d9e8"/>
+<path d="M1340 277L1347.0 291.0L1333.0 291.0z" fill="#66d9e8"/>
+<line x1="1230" y1="397" x2="1230" y2="433" stroke="#ff8fab" stroke-width="4"/>
+<path d="M1230 433L1223.0 419.0L1237.0 419.0z" fill="#ff8fab"/>
+<line x1="1450" y1="397" x2="1450" y2="433" stroke="#8ce99a" stroke-width="4"/>
+<path d="M1450 433L1443.0 419.0L1457.0 419.0z" fill="#8ce99a"/>
+<line x1="1230" y1="562" x2="1230" y2="598" stroke="#b197fc" stroke-width="4"/>
+<path d="M1230 598L1223.0 584.0L1237.0 584.0z" fill="#b197fc"/>
+<line x1="1450" y1="562" x2="1450" y2="598" stroke="#74c0fc" stroke-width="4"/>
+<path d="M1450 598L1443.0 584.0L1457.0 584.0z" fill="#74c0fc"/>
+<rect x="1110" y="810" width="150" height="75" rx="14" fill="#5f3dc4" stroke="none" stroke-width="2.5"/>
+<text x="1185.0" y="850.5" font-size="17" fill="#fff" text-anchor="middle" font-weight="700"></text>
+<text x="1185" y="842" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">attendance_log.csv</text>
+<text x="1185" y="866" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">every OUT</text>
+<rect x="1265" y="810" width="150" height="75" rx="14" fill="#2b8a3e" stroke="none" stroke-width="2.5"/>
+<text x="1340.0" y="850.5" font-size="17" fill="#fff" text-anchor="middle" font-weight="700"></text>
+<text x="1340" y="842" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">DD_MM_YYYY_AT.CSV</text>
+<text x="1340" y="866" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">daily sheet</text>
+<rect x="1420" y="810" width="150" height="75" rx="14" fill="#1864ab" stroke="none" stroke-width="2.5"/>
+<text x="1495.0" y="850.5" font-size="17" fill="#fff" text-anchor="middle" font-weight="700"></text>
+<text x="1495" y="842" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">EMP_DATA_BASE</text>
+<text x="1495" y="866" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">employee data</text>
+<line x1="1180" y1="727" x2="1180" y2="808" stroke="#b197fc" stroke-width="4"/>
+<path d="M1180 808L1173.0 794.0L1187.0 794.0z" fill="#b197fc"/>
+<path d="M1180 727L1187.0 741.0L1173.0 741.0z" fill="#b197fc"/>
+<line x1="1340" y1="562" x2="1340" y2="808" stroke="#8ce99a" stroke-width="4"/>
+<path d="M1340 808L1333.0 794.0L1347.0 794.0z" fill="#8ce99a"/>
+<line x1="1520" y1="727" x2="1520" y2="808" stroke="#74c0fc" stroke-width="4"/>
+<path d="M1520 808L1513.0 794.0L1527.0 794.0z" fill="#74c0fc"/>
+<path d="M1520 727L1527.0 741.0L1513.0 741.0z" fill="#74c0fc"/>
+<text x="670" y="815" font-size="16" fill="#adb5ff" text-anchor="middle" font-weight="400">Data files are stored on the PC</text>
+<text x="30" y="916" font-size="19" fill="#8ce99a" text-anchor="start" font-weight="700">Attendance flow</text>
+<rect x="30.0" y="930" width="199.42857142857142" height="70" rx="14" fill="#e63965" stroke="none" stroke-width="2.5"/>
+<text x="129.71428571428572" y="960" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">1. Scan card</text>
+<text x="129.71428571428572" y="982" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">RFID reader</text>
+<line x1="231.42857142857142" y1="965" x2="252.42857142857142" y2="965" stroke="#fff" stroke-width="4"/>
+<path d="M252.42857142857142 965L238.42857142857142 972.0L238.42857142857142 958.0z" fill="#fff"/>
+<rect x="253.42857142857142" y="930" width="199.42857142857142" height="70" rx="14" fill="#d9660b" stroke="none" stroke-width="2.5"/>
+<text x="353.1428571428571" y="960" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">2. Check card</text>
+<text x="353.1428571428571" y="982" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">EEPROM admin list</text>
+<line x1="454.85714285714283" y1="965" x2="475.85714285714283" y2="965" stroke="#fff" stroke-width="4"/>
+<path d="M475.85714285714283 965L461.85714285714283 972.0L461.85714285714283 958.0z" fill="#fff"/>
+<rect x="476.85714285714283" y="930" width="199.42857142857142" height="70" rx="14" fill="#b08900" stroke="none" stroke-width="2.5"/>
+<text x="576.5714285714286" y="960" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">3. Send &#x27;U&#x27;</text>
+<text x="576.5714285714286" y="982" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">card, time, date</text>
+<line x1="678.2857142857142" y1="965" x2="699.2857142857142" y2="965" stroke="#fff" stroke-width="4"/>
+<path d="M699.2857142857142 965L685.2857142857142 972.0L685.2857142857142 958.0z" fill="#fff"/>
+<rect x="700.2857142857142" y="930" width="199.42857142857142" height="70" rx="14" fill="#2b8a3e" stroke="none" stroke-width="2.5"/>
+<text x="799.9999999999999" y="960" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">4. PC replies &#x27;r&#x27;</text>
+<text x="799.9999999999999" y="982" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">frame received</text>
+<line x1="901.7142857142857" y1="965" x2="922.7142857142857" y2="965" stroke="#fff" stroke-width="4"/>
+<path d="M922.7142857142857 965L908.7142857142857 972.0L908.7142857142857 958.0z" fill="#fff"/>
+<rect x="923.7142857142857" y="930" width="199.42857142857142" height="70" rx="14" fill="#0c8599" stroke="none" stroke-width="2.5"/>
+<text x="1023.4285714285713" y="960" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">5. Find employee</text>
+<text x="1023.4285714285713" y="982" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">toggle IN / OUT</text>
+<line x1="1125.142857142857" y1="965" x2="1146.142857142857" y2="965" stroke="#fff" stroke-width="4"/>
+<path d="M1146.142857142857 965L1132.142857142857 972.0L1132.142857142857 958.0z" fill="#fff"/>
+<rect x="1147.142857142857" y="930" width="199.42857142857142" height="70" rx="14" fill="#1971c2" stroke="none" stroke-width="2.5"/>
+<text x="1246.857142857143" y="960" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">6. Save</text>
+<text x="1246.857142857143" y="982" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">CSV and database</text>
+<line x1="1348.5714285714284" y1="965" x2="1369.5714285714284" y2="965" stroke="#fff" stroke-width="4"/>
+<path d="M1369.5714285714284 965L1355.5714285714284 972.0L1355.5714285714284 958.0z" fill="#fff"/>
+<rect x="1370.5714285714284" y="930" width="199.42857142857142" height="70" rx="14" fill="#7048e8" stroke="none" stroke-width="2.5"/>
+<text x="1470.2857142857142" y="960" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">7. Show result</text>
+<text x="1470.2857142857142" y="982" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">on the LCD</text>
+<text x="30" y="1026" font-size="19" fill="#ff8fab" text-anchor="start" font-weight="700">Admin flow</text>
+<rect x="30.0" y="1040" width="236.66666666666666" height="70" rx="14" fill="#e63965" stroke="none" stroke-width="2.5"/>
+<text x="148.33333333333331" y="1070" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">1. Admin card</text>
+<text x="148.33333333333331" y="1092" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">controller sends &#x27;A&#x27;</text>
+<line x1="268.66666666666663" y1="1075" x2="289.66666666666663" y2="1075" stroke="#fff" stroke-width="4"/>
+<path d="M289.66666666666663 1075L275.66666666666663 1082.0L275.66666666666663 1068.0z" fill="#fff"/>
+<rect x="290.66666666666663" y="1040" width="236.66666666666666" height="70" rx="14" fill="#d9660b" stroke="none" stroke-width="2.5"/>
+<text x="408.99999999999994" y="1070" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">2. PC menu</text>
+<text x="408.99999999999994" y="1092" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">add, delete, edit</text>
+<line x1="529.3333333333333" y1="1075" x2="550.3333333333333" y2="1075" stroke="#fff" stroke-width="4"/>
+<path d="M550.3333333333333 1075L536.3333333333333 1082.0L536.3333333333333 1068.0z" fill="#fff"/>
+<rect x="551.3333333333333" y="1040" width="236.66666666666666" height="70" rx="14" fill="#b08900" stroke="none" stroke-width="2.5"/>
+<text x="669.6666666666666" y="1070" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">3. PC sends &#x27;c&#x27;</text>
+<text x="669.6666666666666" y="1092" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">asks for a card</text>
+<line x1="789.9999999999999" y1="1075" x2="810.9999999999999" y2="1075" stroke="#fff" stroke-width="4"/>
+<path d="M810.9999999999999 1075L796.9999999999999 1082.0L796.9999999999999 1068.0z" fill="#fff"/>
+<rect x="811.9999999999999" y="1040" width="236.66666666666666" height="70" rx="14" fill="#2b8a3e" stroke="none" stroke-width="2.5"/>
+<text x="930.3333333333333" y="1070" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">4. Scan card</text>
+<text x="930.3333333333333" y="1092" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">controller sends &#x27;C&#x27;</text>
+<line x1="1050.6666666666665" y1="1075" x2="1071.6666666666665" y2="1075" stroke="#fff" stroke-width="4"/>
+<path d="M1071.6666666666665 1075L1057.6666666666665 1082.0L1057.6666666666665 1068.0z" fill="#fff"/>
+<rect x="1072.6666666666665" y="1040" width="236.66666666666666" height="70" rx="14" fill="#0c8599" stroke="none" stroke-width="2.5"/>
+<text x="1190.9999999999998" y="1070" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">5. Update list</text>
+<text x="1190.9999999999998" y="1092" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">PC sends a / d / e</text>
+<line x1="1311.3333333333333" y1="1075" x2="1332.3333333333333" y2="1075" stroke="#fff" stroke-width="4"/>
+<path d="M1332.3333333333333 1075L1318.3333333333333 1082.0L1318.3333333333333 1068.0z" fill="#fff"/>
+<rect x="1333.333333333333" y="1040" width="236.66666666666666" height="70" rx="14" fill="#1971c2" stroke="none" stroke-width="2.5"/>
+<text x="1451.6666666666663" y="1070" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">6. Quit</text>
+<text x="1451.6666666666663" y="1092" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">PC sends &#x27;q&#x27;</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5YzExZjQ1Yi01ZDJmLTQ4YjgtYTYxMi01NTM3NjFhMGVmNTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCFPx7P/UFPRMlCvTNUhqbwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4YWQ5MzE5Ny04MWM1LTQwNmQtYmQyNC0zNTA1NWVlNzcxNDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoKCHqhLuTKXJcmfMWg/GUAwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggwaq3ELdCCj/iy9P6EpOtlL20jTbN1Mxo7Yn0V6DGxPikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEDZ2ftPHb+pTWAj5gZD+RsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOftFenPGStK/ejSBsT7mYmlXnUhBRiNeQj0iHfF49h0ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVnLZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjljMTFmNDViLTVkMmYtNDhiOC1hNjEyLTU1Mzc2MWEwZWY1MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI4MDBlOWZhLTUyZmItNGNmZS1iOTJlLWNjYjI2ZjZlZDJkMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDBqrcQt0IKP+LL0/oSk62UvbSNNs3UzGjtifRXoMbE+KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgghLOEYaRC6PN4W2QNI/txDQp28pMEyzYawvrcficwxcSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggO0T9vO6xswD8eeYnj1F/iD+XisgaprU0Wh9I8MniXC90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBO/+OTI91lsB2R84BPCfKRHQZQJfV5SckB0iMqDdooqv9zyhH0f9HQrONM8u4K66VXrML3Wu6XDY1b316tn+gk=</c2pa:manifest></metadata></svg>
