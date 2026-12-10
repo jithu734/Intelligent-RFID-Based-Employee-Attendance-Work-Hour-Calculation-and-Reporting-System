@@ -369,3 +369,10 @@ Simulated output with sample data, drawn from the source code.
 | ISR | Interrupt Service Routine |
 | GPIO | General Purpose Input/Output |
 | CSV | Comma-Separated Values |
+
+## Author
+
+**Jithendra Sadineni**
+
+</div>
+
