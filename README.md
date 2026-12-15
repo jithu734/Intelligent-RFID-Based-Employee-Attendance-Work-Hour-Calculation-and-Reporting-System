@@ -101,7 +101,7 @@ Manual attendance leads to copying errors, late reports and unclear IN/OUT recor
 ## 🧩 Block Diagram
 
 <p align="center">
-  <img src="Output_Photes/block_diagram.svg" alt="Block diagram" width="900">
+  <img src="Output_Photes/attendify_rfid.png" alt="Block diagram" width="900">
 </p>
 
 ---
